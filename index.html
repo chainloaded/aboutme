@@ -4,137 +4,195 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>chainloaded // infosec</title>
+    <title>chainloaded // personal page</title>
     <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 
     <style>
-        /* --- 1. GLOBAL SETTINGS --- */
         :root {
-            --bg-color: #050505;
-            --win-bg: #000000;
-            --text-main: #e0e0e0;
-            --accent: #ffffff;
-            /* High contrast white */
-            --shadow: 6px 6px 0px rgba(40, 40, 40, 0.8);
+            --bg: #07080a;
+            --win-bg: #0c0d10;
+            --text: #e6e8ea;
+            --muted: #8a8f96;
+            --ink: #0a0b0d;
+            --white: #ececec;
+            --amber: #d6a05a;
+            --green: #7fc79b;
+            --steel: #9aa7b5;
+            --blue: #6fa8d6;
+            --gold: #c9b458;
         }
 
         * {
             box-sizing: border-box;
         }
 
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 30px 30px;
-            /* Grid pattern */
-            font-family: 'VT323', monospace;
-            color: var(--text-main);
-            height: 100vh;
-            overflow: hidden;
-            /* Hide scroll on desktop */
-            padding-bottom: 40px; /* Make room for the bottom audio bar */
+        html {
+            background: var(--bg);
         }
 
-        /* Scanline Effect */
-        body::after {
-            content: " ";
-            display: block;
-            position: absolute;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
-            z-index: 99;
-            background-size: 100% 2px, 3px 100%;
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'VT323', 'Courier New', monospace;
+            font-size: 1.2rem;
+            color: var(--text);
+            padding-bottom: 50px;
+            background:
+                radial-gradient(60vmax 40vmax at 15% 10%, rgba(111, 168, 214, 0.06), transparent 70%),
+                radial-gradient(55vmax 40vmax at 90% 30%, rgba(255, 255, 255, 0.03), transparent 70%),
+                radial-gradient(50vmax 35vmax at 50% 105%, rgba(214, 160, 90, 0.04), transparent 70%),
+                var(--bg);
+            background-attachment: fixed;
+        }
+
+        /* pixel background */
+        #bg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            image-rendering: pixelated;
             pointer-events: none;
+            z-index: 0;
+            opacity: 0.85;
         }
 
         a {
-            color: inherit;
+            color: var(--c, var(--white));
             text-decoration: none;
-            border-bottom: 1px dotted #fff;
+            border-bottom: 1px dashed currentColor;
         }
 
         a:hover {
-            background-color: #fff;
-            color: #000;
+            background: var(--c, var(--white));
+            color: var(--ink);
         }
 
-        /* --- 2. WINDOW STYLING --- */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        /* layout */
+        .desktop {
+            position: relative;
+            z-index: 1;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 44px 20px 30px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            grid-template-areas:
+                "info bio skills"
+                "tools  cat socials"
+                "anime cat horror";
+            gap: 30px 28px;
+            align-items: start;
+        }
+
+        #win-tools {
+            grid-area: tools;
+            --c: var(--amber);
+        }
+
+        #win-bio {
+            grid-area: bio;
+            --c: var(--blue);
+        }
+
+        #win-skills {
+            grid-area: skills;
+            --c: var(--steel);
+        }
+
+        #win-info {
+            grid-area: info;
+            --c: var(--green);
+        }
+
+        #win-cat {
+            grid-area: cat;
+            --c: var(--amber);
+            align-self: stretch;
+        }
+
+        #win-socials {
+            grid-area: socials;
+            --c: var(--gold);
+        }
+
+        #win-anime {
+            grid-area: anime;
+            --c: var(--white);
+        }
+
+        #win-horror {
+            grid-area: horror;
+            --c: var(--steel);
+        }
+
+        /* windows */
         .window {
-            position: absolute;
-            background-color: var(--win-bg);
-            border: 2px solid var(--accent);
-            box-shadow: var(--shadow);
+            background: var(--win-bg);
+            border: 2px solid var(--c);
+            border-radius: 0;
+            box-shadow: 6px 6px 0 color-mix(in srgb, var(--c) 28%, transparent);
             display: flex;
             flex-direction: column;
-            transition: transform 0.2s ease;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .window:hover {
-            transform: translate(-1px, -1px);
-            box-shadow: 8px 8px 0px rgba(60, 60, 60, 0.9);
-            z-index: 10 !important; /* Bring hovered window to very front */
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0 color-mix(in srgb, var(--c) 40%, transparent);
         }
 
-        /* Title Bar */
         .title-bar {
-            background-color: var(--accent);
-            color: #000;
-            padding: 4px 8px;
+            background: var(--c);
+            color: var(--ink);
+            padding: 3px 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 1.1rem;
-            text-transform: uppercase;
+            font-size: 1.2rem;
             letter-spacing: 1px;
-            cursor: default;
         }
 
         .controls {
             display: flex;
-            gap: 4px;
+            gap: 6px;
         }
 
         .btn {
-            width: 14px;
-            height: 14px;
-            border: 1px solid #000;
-            background: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border: 0;
+            border-radius: 0;
+            background: rgba(10, 11, 13, 0.35);
+            padding: 0;
             cursor: pointer;
+            font-family: inherit;
+            color: var(--ink);
+            font-size: 0.9rem;
+            line-height: 1;
         }
 
         .btn:hover {
-            background: #000;
-            color: #fff;
+            background: var(--ink);
+            color: var(--c);
         }
 
-        /* Content Area */
+        .window.collapsed .content {
+            display: none;
+        }
+
         .content {
-            padding: 15px;
-            overflow-y: auto;
+            padding: 16px;
         }
 
-        /* --- 3. SPECIFIC WINDOWS --- */
-
-        /* MAIN BIO WINDOW */
-        #win-bio {
-            top: 15%;
-            left: 35%;
-            width: 500px;
-            height: auto;
-            z-index: 2;
-        }
-
+        /* bio */
         .bio-layout {
             display: flex;
             gap: 20px;
@@ -142,165 +200,169 @@
         }
 
         .pfp {
-            width: 200px;
-            height: 200px;
-            border: 2px solid #fff;
+            width: 150px;
+            height: 150px;
+            flex: none;
+            border: 2px solid var(--white);
+            border-radius: 0;
             object-fit: cover;
-            /* Aesthetic Filter */
-            filter: grayscale(100%) contrast(110%);
+            box-shadow: 5px 5px 0 color-mix(in srgb, var(--white) 30%, transparent);
         }
 
         .bio-text h1 {
-            margin: 0 0 10px 0;
-            font-size: 2rem;
+            margin: 0;
+            font-size: 2.6rem;
             line-height: 1;
-            text-transform: uppercase;
+            color: var(--white);
+        }
+
+        .tagline {
+            margin: 4px 0 12px;
+            color: var(--amber);
         }
 
         .bio-text p {
-            font-size: 1.1rem;
-            line-height: 1.3;
-            margin-bottom: 10px;
-            color: #ccc;
+            margin: 0 0 10px;
+            line-height: 1.25;
+            color: #e4d9f5;
         }
 
-        /* SKILLS / TECH STACK */
-        #win-skills {
-            top: 10%;
-            right: 15%;
-            width: 250px;
-            z-index: 1;
-        }
-
-        .skill-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 5px;
-            font-size: 1.1rem;
-        }
-
-        .progress-bar {
-            color: #666;
-        }
-
-        /* SOCIALS */
-        #win-socials {
-            bottom: 35%;
-            right: 20%;
-            width: 280px;
-            z-index: 3;
-        }
-
+        /* lists */
+        .tool-list,
+        .info-list,
         .link-list {
             list-style: none;
             padding: 0;
             margin: 0;
         }
 
-        .link-list li {
-            margin-bottom: 8px;
-            font-size: 1.2rem;
+        .tool-list li {
+            margin-bottom: 6px;
+            color: #e4d9f5;
         }
 
-        .arrow {
-            margin-right: 10px;
+        .tool-list li::before {
+            content: "> ";
+            color: var(--c);
         }
 
-        /* INFO WINDOW */
-        #win-info {
-            top: 55%;
-            left: 17%;
-            width: 300px;
-            z-index: 2;
+        #win-tools .tool-list li::before {
+            content: "› ";
         }
 
-        .info-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            font-size: 1.1rem;
+        .note {
+            margin-top: 10px;
+            font-size: 1rem;
+            color: var(--muted);
         }
 
         .info-list li {
             margin-bottom: 8px;
             display: flex;
             justify-content: space-between;
-            border-bottom: 1px dotted #333;
+            gap: 10px;
+            border-bottom: 1px dotted rgba(255, 255, 255, 0.18);
             padding-bottom: 3px;
         }
 
         .info-list .label {
-            color: #888;
-            margin-right: 10px;
+            color: var(--muted);
+            flex: none;
         }
 
-        /* TOOLS WINDOW */
-        #win-tools {
-            top: 15%;
-            left: 15%;
-            width: 220px;
-            z-index: 1;
+        .info-list li>span:last-child {
+            text-align: right;
         }
 
-        .tool-list {
-            list-style: none;
-            padding: 0;
+        .status {
+            color: var(--green);
+        }
+
+        .skill-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            color: var(--steel);
+        }
+
+        .link-list li {
+            margin-bottom: 8px;
+        }
+
+        .arrow {
+            margin-right: 8px;
+            color: var(--gold);
+        }
+
+        /* cat */
+        .cat-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            padding: 8px 0;
+        }
+
+        #cat {
             margin: 0;
-            font-size: 1.15rem;
+            font-family: inherit;
+            font-size: 2.1rem;
+            line-height: 1.05;
+            color: var(--amber);
+            cursor: pointer;
+            user-select: none;
         }
 
-        .tool-list li {
-            margin-bottom: 6px;
-            color: #ccc;
+        .say {
+            min-height: 3.2em;
+            width: 100%;
+            text-align: left;
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid var(--amber);
+            padding: 8px 12px;
+            border-radius: 0;
         }
 
-        /* ANIME WINDOW */
-        #win-anime {
-            bottom: 25%;
-            left: 36%;
-            width: 270px;
-            z-index: 4;
+        .say::after {
+            content: "▌";
+            color: var(--amber);
+            animation: blink 1s step-end infinite;
         }
 
-        /* HORROR GAMES WINDOW */
-        #win-horror {
-            bottom: 12%;
-            left: 54%;
-            width: 260px;
-            z-index: 5;
+        .hint {
+            color: var(--muted);
+            font-size: 1rem;
         }
 
-        /* --- 4. AUDIO TASKBAR --- */
+        /* audio bar */
         .audio-bar {
             position: fixed;
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 35px;
-            background-color: var(--win-bg);
-            border-top: 2px solid var(--accent);
+            height: 38px;
+            background: var(--win-bg);
+            border-top: 2px solid var(--steel);
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 0 20px;
             z-index: 100;
-            font-size: 1.2rem;
         }
 
         .now-playing {
             display: flex;
             align-items: center;
             gap: 10px;
-            color: var(--text-main);
         }
 
         .pulse {
-            color: #0f0;
+            color: var(--green);
             animation: blink 1s step-end infinite;
-        }
-
-        @keyframes blink {
-            50% { opacity: 0; }
         }
 
         .audio-controls {
@@ -311,78 +373,41 @@
         .audio-controls button {
             background: none;
             border: none;
-            color: var(--accent);
-            font-family: 'VT323', monospace;
+            color: var(--steel);
+            font-family: inherit;
             font-size: 1.2rem;
             cursor: pointer;
             padding: 0;
-            transition: color 0.1s;
         }
 
         .audio-controls button:hover {
-            color: #0f0;
-            text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+            color: var(--green);
         }
 
-        /* --- 5. RESPONSIVE DESIGN --- */
-        @media (max-width: 1400px) and (min-width: 769px) {
-            #win-bio { 
-                width: 420px; 
-                left: 30%; 
-                top: 8%; 
-            }
-            .pfp { 
-                width: 140px; 
-                height: 140px; 
-            }
-            #win-skills { 
-                right: 5%; 
-                top: 8%;
-                width: 220px; 
-            }
-            #win-info { 
-                left: 5%; 
-                width: 260px; 
-                top: 50%;
-            }
-            #win-tools { 
-                left: 5%; 
-                top: 12%;
-                width: 200px; 
-            }
-            #win-socials { 
-                right: 5%; 
-                width: 240px; 
-                bottom: 40%;
-            }
-            #win-anime { 
-                left: 32%; 
-                bottom: 22%; 
-                width: 220px; 
-            }
-            #win-horror { 
-                left: 52%; 
-                bottom: 12%; 
-                width: 240px; 
+        @keyframes blink {
+            50% {
+                opacity: 0;
             }
         }
 
-        /* MOBILE */
-        @media (max-width: 768px) {
-            body {
-                overflow-y: auto;
-                height: auto;
-                padding-bottom: 70px; /* Extra room for mobile scroll + taskbar */
+        /* responsive */
+        @media (max-width: 1000px) {
+            .desktop {
+                grid-template-columns: 1fr 1fr;
+                grid-template-areas:
+                    "bio bio"
+                    "cat info"
+                    "tools skills"
+                    "socials anime"
+                    "horror horror";
             }
+        }
 
-            .window {
-                position: relative;
-                width: 90% !important;
-                margin: 20px auto;
-                top: auto !important;
-                left: auto !important;
-                right: auto !important;
-                bottom: auto !important;
+        @media (max-width: 680px) {
+            .desktop {
+                grid-template-columns: 1fr;
+                grid-template-areas: "bio" "cat" "info" "tools" "skills" "socials" "anime" "horror";
+                padding-top: 24px;
             }
 
             .bio-layout {
@@ -391,8 +416,25 @@
                 text-align: center;
             }
 
-            .now-playing span.track-name {
-                display: none; /* Hide track name on small screens to save space */
+            .track-name {
+                display: none;
+            }
+
+            .info-list li {
+                justify-content: space-between;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .window,
+            .window:hover {
+                transition: none;
+            }
+
+            .pulse,
+            .say::after {
+                animation: none;
             }
         }
     </style>
@@ -400,179 +442,164 @@
 
 <body>
 
-    <div class="window" id="win-bio">
-        <div class="title-bar">
-            <span>user: chainloaded</span>
-            <div class="controls">
-                <div class="btn">_</div>
-                <div class="btn">X</div>
-            </div>
-        </div>
-        <div class="content">
-            <div class="bio-layout">
-                <img src="https://i.pinimg.com/1200x/c9/1e/02/c91e02fdd94c2edce838b40fab935cb4.jpg" class="pfp"
-                    alt="chainloaded pfp">
+    <canvas id="bg" aria-hidden="true"></canvas>
 
-                <div class="bio-text">
-                    <h1>chainloaded</h1>
-                    <p>
-                        I'm a graduate InfoSec student from Germany with a passion for pretty much anything low-level.
-                    </p>
-                    <p>
-                        My specific interests include vulnerability research, reverse engineering, systems programming,
-                        and OS/firmware security architecture.
-                    </p>
+    <main class="desktop">
+
+        <div class="window" id="win-bio">
+            <div class="title-bar">
+                <span>hello.txt</span>
+                <div class="controls"><button class="btn" aria-label="Collapse window">_</button></div>
+            </div>
+            <div class="content">
+                <div class="bio-layout">
+                    <img src="https://i.pinimg.com/736x/00/87/91/008791724b321aa7ea905805c00bfc6e.jpg" class="pfp"
+                        alt="chainloaded pfp">
+                    <div class="bio-text">
+                        <h1>chainloaded</h1>
+                        <div class="tagline">// low-level enjoyer</div>
+                        <p>
+                            I'm a graduate InfoSec student from Germany with a passion for pretty much anything
+                            low-level.
+                        </p>
+                        <p>
+                            My specific interests include vulnerability research, reverse engineering, systems
+                            programming,
+                            and OS/firmware security architecture.
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="window" id="win-info">
-        <div class="title-bar">
-            <span>whoami.txt</span>
-            <div class="controls">
-                <div class="btn">_</div>
-                <div class="btn">X</div>
+        <div class="window" id="win-cat">
+            <div class="title-bar">
+                <span>cat.exe</span>
+                <div class="controls"><button class="btn" aria-label="Collapse window">_</button></div>
+            </div>
+            <div class="content">
+                <div class="cat-wrap">
+                    <pre id="cat" role="img" aria-label="ASCII cat"></pre>
+                    <div class="say" id="say" aria-live="polite"></div>
+                    <div class="hint">click the cat</div>
+                </div>
             </div>
         </div>
-        <div class="content">
-            <ul class="info-list">
-                <li><span class="label">Location:</span> Germany</li>
-                <li><span class="label">Age:</span> 23</li>
-                <li><span class="label">Focus:</span> Windows OS</li>
-                <li><span class="label">Background:</span> Computer Science B.Sc.</li>
-                <li><span class="label">Interests:</span> Systems programming, RE, Vuln Research, OS Internals</li>
-                <li><span class="label">Status:</span> <span style="color:#0f0;">ACTIVE</span></li>
-            </ul>
-        </div>
-    </div>
 
-    <div class="window" id="win-skills">
-        <div class="title-bar">
-            <span>languages.txt</span>
-            <div class="controls">
-                <div class="btn">_</div>
-                <div class="btn">X</div>
+        <div class="window" id="win-info">
+            <div class="title-bar">
+                <span>whoami.txt</span>
+                <div class="controls"><button class="btn" aria-label="Collapse window">_</button></div>
+            </div>
+            <div class="content">
+                <ul class="info-list">
+                    <li><span class="label">Location:</span> <span>Germany</span></li>
+                    <li><span class="label">Age:</span> <span>24</span></li>
+                    <li><span class="label">Focus:</span> <span>Windows OS, Firmware</span></li>
+                    <li><span class="label">Background:</span> <span>Computer Science B.Sc.</span></li>
+                    <li><span class="label">Interests:</span> <span>Systems programming, RE, Vulnerability Research,
+                            Firmware + OS Internals</span></li>
+                    <li><span class="label">Status:</span> <span class="status">ACTIVE</span></li>
+                </ul>
             </div>
         </div>
-        <div class="content">
-            <div class="skill-row">
-                <span>C</span> <span class="progress-bar">[||||||||||]</span>
-            </div>
-            <div class="skill-row">
-                <span>C++</span> <span class="progress-bar">[||||||||--]</span>
-            </div>
-            <div class="skill-row">
-                <span>Rust</span> <span class="progress-bar">[|||||||||-]</span>
-            </div>
-            <div class="skill-row">
-                <span>Asm (x86/ARM64)</span> <span class="progress-bar">[||||||||--]</span>
-            </div>
-            <div class="skill-row">
-                <span>PHP</span> <span class="progress-bar">[||||||||--]</span>
-            </div>
-            <div class="skill-row">
-                <span>Java</span> <span class="progress-bar">[|||||||---]</span>
-            </div>
-            <div class="skill-row">
-                <span>JavaScript</span> <span class="progress-bar">[|||||||||-]</span>
-            </div>
-            <br>
-            <div style="font-size: 0.9rem; color:#888;">> System status: ONLINE</div>
-        </div>
-    </div>
 
-    <div class="window" id="win-tools">
-        <div class="title-bar">
-            <span>tools.lst</span>
-            <div class="controls">
-                <div class="btn">_</div>
-                <div class="btn">X</div>
+        <div class="window" id="win-skills">
+            <div class="title-bar">
+                <span>languages.txt</span>
+                <div class="controls"><button class="btn" aria-label="Collapse window">_</button></div>
+            </div>
+            <div class="content">
+                <div class="skill-row"><span>C</span> <span class="progress-bar">[||||||||||]</span></div>
+                <div class="skill-row"><span>Rust</span> <span class="progress-bar">[|||||||||-]</span></div>
+                <div class="skill-row"><span>C++</span> <span class="progress-bar">[||||||||--]</span></div>
+                <div class="skill-row"><span>Asm (x86/ARM64)</span> <span class="progress-bar">[||||||||--]</span></div>
+                <div class="skill-row"><span>PHP</span> <span class="progress-bar">[||||||||--]</span></div>
+                <div class="skill-row"><span>Java</span> <span class="progress-bar">[|||||||---]</span></div>
+                <div class="skill-row"><span>JavaScript</span> <span class="progress-bar">[|||||||||-]</span></div>
+                <div class="note">&gt; System status: ONLINE</div>
             </div>
         </div>
-        <div class="content">
-            <ul class="tool-list">
-                <li>> Visual Studio (MSVC)</li>
-                <li>> Visual Studio Code</li>
-                <li>> WSL</li>
-                <li>> IDA Pro</li>
-                <li>> Binary Ninja</li>
-                <li>> Hyper-V</li>
-                <li>> WinDBG</li>
-                <li>> MySQL</li>
-            </ul>
-            <div style="margin-top:10px; font-size:0.9rem; color:#666;">
-                loaded 4 modules
-            </div>
-        </div>
-    </div>
 
-    <div class="window" id="win-socials">
-        <div class="title-bar">
-            <span>connect.ps1</span>
-            <div class="controls">
-                <div class="btn">_</div>
-                <div class="btn">X</div>
+        <div class="window" id="win-tools">
+            <div class="title-bar">
+                <span>tools.lst</span>
+                <div class="controls"><button class="btn" aria-label="Collapse window">_</button></div>
+            </div>
+            <div class="content">
+                <ul class="tool-list">
+                    <li>Visual Studio (MSVC)</li>
+                    <li>Visual Studio Code</li>
+                    <li>WSL</li>
+                    <li>IDA Pro</li>
+                    <li>Binary Ninja</li>
+                    <li>ImHex</li>
+                    <li>Hyper-V</li>
+                    <li>WinDBG</li>
+                </ul>
+                <div class="note">loaded 7 modules</div>
             </div>
         </div>
-        <div class="content">
-            <p style="margin-top:0">If you'd like to reach out:</p>
-            <ul class="link-list">
-                <li><span class="arrow">>></span> <a href="#">Matrix: @nachtaktiv:notevil.zip</a></li>
-                <li><span class="arrow">>></span> <a href="#">Discord: chainldr</a></li>
-                <li><span class="arrow">>></span> <a href="https://chainloaded.github.io/blog/">Read my Blog</a></li>
-                <li><span class="arrow">>></span> <a href="https://github.com/chainloaded">GitHub</a></li>
-                <li><span class="arrow">>></span> <a href="https://x.com/chainloaded">Twitter / X</a></li>
-            </ul>
-        </div>
-    </div>
 
-    <div class="window" id="win-anime">
-        <div class="title-bar">
-            <span>anime.txt</span>
-            <div class="controls">
-                <div class="btn">_</div>
-                <div class="btn">X</div>
+        <div class="window" id="win-socials">
+            <div class="title-bar">
+                <span>connect.ps1</span>
+                <div class="controls"><button class="btn" aria-label="Collapse window">_</button></div>
+            </div>
+            <div class="content">
+                <p style="margin-top:0">If you'd like to reach out:</p>
+                <ul class="link-list">
+                    <li><span class="arrow">&gt;&gt;</span> <a href="#">Discord: chainldr</a></li>
+                    <li><span class="arrow">&gt;&gt;</span> <a href="https://chainloaded.github.io/blog/">Read my
+                            Blog</a></li>
+                    <li><span class="arrow">&gt;&gt;</span> <a href="https://github.com/chainloaded">GitHub</a></li>
+                    <li><span class="arrow">&gt;&gt;</span> <a href="https://x.com/chainloaded">Twitter / X</a></li>
+                </ul>
             </div>
         </div>
-        <div class="content">
-            <ul class="tool-list">
-                <li>> Fate/stay night: Heaven's feel</li>
-                <li>> Fate/Zero</li>
-                <li>> Serial Experiments Lain</li>
-                <li>> Call Of The Night</li>
-            </ul>
-        </div>
-    </div>
 
-    <div class="window" id="win-horror">
-        <div class="title-bar">
-            <span>horror_games.exe</span>
-            <div class="controls">
-                <div class="btn">_</div>
-                <div class="btn">X</div>
+        <div class="window" id="win-anime">
+            <div class="title-bar">
+                <span>anime.txt</span>
+                <div class="controls"><button class="btn" aria-label="Collapse window">_</button></div>
+            </div>
+            <div class="content">
+                <ul class="tool-list">
+                    <li>Fate/stay night: Heaven's feel</li>
+                    <li>Fate/Zero</li>
+                    <li>Serial Experiments Lain</li>
+                    <li>Call Of The Night</li>
+                </ul>
             </div>
         </div>
-        <div class="content">
-            <ul class="tool-list">
-                <li>> Cry Of Fear</li>
-                <li>> Amnesia: The Dark Descent</li>
-                <li>> Mouthwashing</li>
-                <li>> SOMA</li>
-            </ul>
+
+        <div class="window" id="win-horror">
+            <div class="title-bar">
+                <span>lovecraft.exe</span>
+                <div class="controls"><button class="btn" aria-label="Collapse window">_</button></div>
+            </div>
+            <div class="content">
+                <ul class="tool-list">
+                    <li>The Case of Charles Dexter Ward</li>
+                    <li>At the Mountains of Madness</li>
+                    <li>The Music of Erich Zann</li>
+                    <li>The Whisperer in Darkness</li>
+                </ul>
+            </div>
         </div>
-    </div>
+
+    </main>
 
     <div class="audio-bar">
         <audio id="bg-music" loop>
             <source src="song.mp3" type="audio/mpeg">
         </audio>
-        
+
         <div class="now-playing">
-            <span class="pulse">▶</span> 
-            <span class="track-name">Every Phase of You · Hiroyuki Sawano (Fate/strange Fake Original Soundtrack)</span>
+            <span class="pulse">▶</span>
+            <span class="track-name">Lil Peep x Meeting by Chance - Glassy</span>
         </div>
-        
+
         <div class="audio-controls">
             <button id="play-btn">[ PLAY ]</button>
             <button id="mute-btn">[ MUTE ]</button>
@@ -580,33 +607,147 @@
     </div>
 
     <script>
+        /* ---------- audio ---------- */
         const audio = document.getElementById('bg-music');
         const playBtn = document.getElementById('play-btn');
         const muteBtn = document.getElementById('mute-btn');
 
-        // Play / Pause Logic
-        playBtn.addEventListener('click', () => {
-            if (audio.paused) {
-                audio.play();
-                playBtn.innerText = '[ PAUSE ]';
-            } else {
-                audio.pause();
-                playBtn.innerText = '[ PLAY ]';
-            }
+        playBtn.addEventListener('click', () =>
+        {
+            if (audio.paused) { audio.play(); playBtn.innerText = '[ PAUSE ]'; }
+            else { audio.pause(); playBtn.innerText = '[ PLAY ]'; }
         });
-
-        // Mute / Unmute Logic
-        muteBtn.addEventListener('click', () => {
+        muteBtn.addEventListener('click', () =>
+        {
             audio.muted = !audio.muted;
             muteBtn.innerText = audio.muted ? '[ UNMUTE ]' : '[ MUTE ]';
-            
-            // Dim the mute button when muted
-            if (audio.muted) {
-                muteBtn.style.color = '#888';
-            } else {
-                muteBtn.style.color = 'var(--accent)';
-            }
+            muteBtn.style.color = audio.muted ? '#8a8f96' : '';
         });
+
+        /* ---------- collapse windows ---------- */
+        document.querySelectorAll('.btn').forEach(b =>
+            b.addEventListener('click', () => b.closest('.window').classList.toggle('collapsed')));
+
+        /* ---------- ASCII cat ---------- */
+        const catEl = document.getElementById('cat');
+        const sayEl = document.getElementById('say');
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let eye = 'o', tail = '~', tick = 0, happyUntil = 0;
+
+        function drawCat()
+        {
+            const e = performance.now() < happyUntil ? '^' : eye;
+            catEl.textContent =
+                '  /\\_/\\\n' +
+                ' ( ' + e + '.' + e + ' )\n' +
+                '  > ^ <\n' +
+                ' /|   |\\\n' +
+                '(_|___|_)' + tail;
+        }
+
+        function animateCat()
+        {
+            tick++;
+            tail = ['~', '-', '_', '-'][tick % 4];
+            eye = (tick % 9 === 0) ? '-' : 'o';
+            drawCat();
+        }
+        drawCat();
+        if (!reduced) setInterval(animateCat, 450);
+
+        const lines = [
+            'mew.',
+            'have you tried turning it off and on again?',
+            'sudo pet cat',
+            'no bugs here. only features.',
+            'chainloading nap.efi ...',
+            'i sat on your keyboard.',
+            'your stack is not canary-protected. i am.'
+        ];
+        let lineIdx = 0, typing = null;
+
+        function say(text)
+        {
+            clearInterval(typing);
+            if (reduced) { sayEl.textContent = text; return; }
+            let i = 0;
+            sayEl.textContent = '';
+            typing = setInterval(() =>
+            {
+                sayEl.textContent = text.slice(0, ++i);
+                if (i >= text.length) clearInterval(typing);
+            }, 35);
+        }
+
+        say(lines[0]);
+        setInterval(() => { lineIdx = (lineIdx + 1) % lines.length; say(lines[lineIdx]); }, 6000);
+
+        catEl.addEventListener('click', () =>
+        {
+            happyUntil = performance.now() + 1800;
+            drawCat();
+            say('purr.');
+        });
+
+        /* ---------- pixel background: twinkling stars + a rare shooting star ---------- */
+        const cv = document.getElementById('bg');
+        const ctx = cv.getContext('2d');
+        const S = 4; // each canvas pixel is 4 screen pixels
+        const starColors = ['230,236,255', '255,244,225', '200,220,255'];
+        let W, H, stars = [], shot = null, nextShot = 5000;
+
+        function init()
+        {
+            W = cv.width = Math.ceil(innerWidth / S);
+            H = cv.height = Math.ceil(innerHeight / S);
+            stars = Array.from({ length: Math.round(W * H / 170) }, () => ({
+                x: Math.random() * W | 0, y: Math.random() * H | 0,
+                p: Math.random() * 6.28, s: 0.5 + Math.random() * 1.3,
+                big: Math.random() < 0.08,
+                c: starColors[Math.random() * starColors.length | 0]
+            }));
+        }
+
+        function frame(t)
+        {
+            ctx.clearRect(0, 0, W, H);
+            const time = t / 1000;
+            for (const s of stars)
+            {
+                const a = 0.2 + 0.7 * Math.abs(Math.sin(time * s.s + s.p));
+                ctx.fillStyle = 'rgba(' + s.c + ',' + a.toFixed(2) + ')';
+                ctx.fillRect(s.x, s.y, 1, 1);
+                if (s.big)
+                { // a few brighter stars get a small cross
+                    ctx.fillStyle = 'rgba(' + s.c + ',' + (a * 0.45).toFixed(2) + ')';
+                    ctx.fillRect(s.x - 1, s.y, 1, 1); ctx.fillRect(s.x + 1, s.y, 1, 1);
+                    ctx.fillRect(s.x, s.y - 1, 1, 1); ctx.fillRect(s.x, s.y + 1, 1, 1);
+                }
+            }
+            if (!reduced)
+            {
+                if (!shot && t > nextShot)
+                {
+                    shot = { x: Math.random() * W * 0.6, y: Math.random() * H * 0.35, life: 0 };
+                }
+                if (shot)
+                {
+                    shot.life++;
+                    const hx = shot.x + shot.life * 1.2, hy = shot.y + shot.life * 0.6;
+                    for (let k = 0; k < 7; k++)
+                    {
+                        ctx.fillStyle = 'rgba(230,236,255,' + (0.8 - k * 0.11).toFixed(2) + ')';
+                        ctx.fillRect((hx - k * 1.2) | 0, (hy - k * 0.6) | 0, 1, 1);
+                    }
+                    if (shot.life > 70) { shot = null; nextShot = t + 9000 + Math.random() * 9000; }
+                }
+                requestAnimationFrame(frame);
+            }
+        }
+
+        init();
+        requestAnimationFrame(frame);
+        addEventListener('resize', () => { init(); if (reduced) requestAnimationFrame(frame); });
     </script>
 
 </body>

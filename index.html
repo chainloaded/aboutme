@@ -338,6 +338,24 @@
             font-size: 1rem;
         }
 
+        .launch {
+            display: block;
+            margin-top: 14px;
+            padding: 6px 10px;
+            text-align: center;
+            letter-spacing: 2px;
+            font-size: 1.3rem;
+            color: var(--c);
+            border: 2px solid var(--c);
+            border-bottom: 2px solid var(--c); /* überschreibt die gestrichelte Link-Linie */
+            box-shadow: 4px 4px 0 color-mix(in srgb, var(--c) 28%, transparent);
+        }
+        
+        .launch:hover {
+            background: var(--c);
+            color: var(--ink);
+        }
+        
         /* audio bar */
         .audio-bar {
             position: fixed;
@@ -573,19 +591,14 @@
             </div>
         </div>
 
-        <div class="window" id="win-horror">
-            <div class="title-bar">
-                <span>lovecraft.exe</span>
-                <div class="controls"><button class="btn" aria-label="Collapse window">_</button></div>
-            </div>
-            <div class="content">
-                <ul class="tool-list">
-                    <li>The Case of Charles Dexter Ward</li>
-                    <li>At the Mountains of Madness</li>
-                    <li>The Music of Erich Zann</li>
-                    <li>The Whisperer in Darkness</li>
-                </ul>
-            </div>
+        <div class="content">
+            <ul class="tool-list">
+                <li>The Case of Charles Dexter Ward</li>
+                <li>At the Mountains of Madness</li>
+                <li>The Music of Erich Zann</li>
+                <li>The Whisperer in Darkness</li>
+            </ul>
+            <a class="launch" href="auseil.html">[ AUSEIL ]</a>
         </div>
 
     </main>
